@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出演アーティスト登録</title>
+<meta name="theme-color" content="#0b0b0c">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --bg2:#141416;
+    --line:#2a2a2e;
+    --line2:#3a3a40;
+    --fg:#f2f2f0;
+    --dim:#8d8d93;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.6;
+    font-feature-settings:"palt" 1;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .page{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    padding:56px 20px 72px;
+  }
+  h1{
+    margin:0 0 40px;
+    font-size:clamp(22px,6vw,28px);
+    font-weight:800;
+    letter-spacing:.14em;
+    text-align:center;
+  }
+  form{display:flex;flex-direction:column;gap:26px}
+  .field{display:flex;flex-direction:column;gap:10px}
+  label{
+    font-size:12px;
+    letter-spacing:.12em;
+    color:var(--dim);
+  }
+  input,textarea{
+    width:100%;
+    padding:15px 16px;
+    background:var(--bg2);
+    border:1px solid var(--line);
+    border-radius:0;
+    color:var(--fg);
+    font:inherit;
+    font-size:16px;
+    letter-spacing:.02em;
+    -webkit-appearance:none;
+    appearance:none;
+    transition:border-color .15s ease;
+  }
+  input:focus,textarea:focus{
+    outline:none;
+    border-color:var(--dim);
+  }
+  input::placeholder,textarea::placeholder{color:#5c5c62}
+  textarea{min-height:112px;resize:vertical}
+  button{
+    margin-top:8px;
+    width:100%;
+    padding:20px;
+    background:none;
+    border:1px solid var(--line2);
+    color:var(--fg);
+    font:inherit;
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-indent:.18em;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background-color .15s ease,border-color .15s ease,opacity .15s ease;
+  }
+  button:active{opacity:.6}
+  button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:default}
+  @media (hover:hover){
+    button:hover{background:var(--bg2);border-color:var(--dim)}
+  }
+  .done{
+    padding:56px 20px;
+    border:1px solid var(--line2);
+    text-align:center;
+    font-size:16px;
+    letter-spacing:.12em;
+  }
+  .error{
+    margin:0;
+    font-size:13px;
+    letter-spacing:.06em;
+    color:var(--dim);
+    text-align:center;
+  }
+  [hidden]{display:none !important}
+  .artists{
+    margin-top:64px;
+    padding-top:40px;
+    border-top:1px solid var(--line);
+  }
+  .artists h2{
+    margin:0 0 20px;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.14em;
+  }
+  #list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  #list li{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    padding:16px;
+    border:1px solid var(--line);
+    font-size:15px;
+    letter-spacing:.04em;
+  }
+  #list .style{
+    flex:none;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--dim);
+  }
+  #list a{
+    color:var(--fg);
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  #empty{
+    margin:0;
+    padding:24px 16px;
+    border:1px solid var(--line);
+    font-size:14px;
+    letter-spacing:.08em;
+    color:var(--dim);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <h1>出演アーティスト登録</h1>
+
+  <form id="entry">
+    <div class="field">
+      <label for="name">アーティスト名</label>
+      <input id="name" name="アーティスト名" type="text" required autocomplete="name">
+    </div>
+
+    <div class="field">
+      <label for="formation">編成</label>
+      <input id="formation" name="編成" type="text" required placeholder="弾き語り / バンド / その他">
+    </div>
+
+    <div class="field">
+      <label for="contact">連絡先</label>
+      <input id="contact" name="連絡先" type="text" required>
+    </div>
+
+    <div class="field">
+      <label for="url">音源・動画URL</label>
+      <input id="url" name="音源・動画URL" type="url" inputmode="url">
+    </div>
+
+    <div class="field">
+      <label for="note">備考</label>
+      <textarea id="note" name="備考"></textarea>
+    </div>
+
+    <button id="submit" type="submit">登録する</button>
+    <p class="error" id="error" hidden>送信できませんでした</p>
+  </form>
+
+  <div class="done" id="done" hidden>登録を受け付けました</div>
+
+  <section class="artists">
+    <h2>登録済みアーティスト一覧</h2>
+    <ul id="list" hidden></ul>
+    <p id="empty" hidden>登録なし</p>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = 'https://formsubmit.co/ajax/dfd3158b4bf67cc045be53ee6ca558a5';
+  var form = document.getElementById('entry');
+  var btn = document.getElementById('submit');
+  var error = document.getElementById('error');
+  var done = document.getElementById('done');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    error.hidden = true;
+
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name) data[el.name] = el.value.trim();
+    });
+
+    data._subject = '出演アーティスト登録';
+    data._template = 'table';
+
+    btn.disabled = true;
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(data)
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (res) {
+        if (res && String(res.success) === 'true') {
+          form.hidden = true;
+          done.hidden = false;
+          window.scrollTo(0, 0);
+        } else {
+          throw new Error((res && res.message) || 'failed');
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        error.textContent = '送信できませんでした';
+        error.hidden = false;
+      });
+  });
+
+  var list = document.getElementById('list');
+  var empty = document.getElementById('empty');
+
+  fetch('./artists.json?t=' + Date.now())
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var artists = (data && data.length) ? data : [];
+      if (!artists.length) {
+        empty.hidden = false;
+        return;
+      }
+      artists.forEach(function (a) {
+        var li = document.createElement('li');
+        var name = document.createElement(a.url ? 'a' : 'span');
+        name.textContent = a.name || '';
+        if (a.url) {
+          name.href = a.url;
+          name.target = '_blank';
+          name.rel = 'noopener';
+        }
+        li.appendChild(name);
+        if (a.style) {
+          var style = document.createElement('span');
+          style.className = 'style';
+          style.textContent = a.style;
+          li.appendChild(style);
+        }
+        list.appendChild(li);
+      });
+      list.hidden = false;
+    })
+    .catch(function () {
+      empty.hidden = false;
+    });
+})();
+</script>
+</body>
+</html>
