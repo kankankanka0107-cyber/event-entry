@@ -103,6 +103,55 @@
     text-align:center;
   }
   [hidden]{display:none !important}
+  .artists{
+    margin-top:64px;
+    padding-top:40px;
+    border-top:1px solid var(--line);
+  }
+  .artists h2{
+    margin:0 0 20px;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.14em;
+  }
+  #list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  #list li{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    padding:16px;
+    border:1px solid var(--line);
+    font-size:15px;
+    letter-spacing:.04em;
+  }
+  #list .style{
+    flex:none;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--dim);
+  }
+  #list a{
+    color:var(--fg);
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  #empty{
+    margin:0;
+    padding:24px 16px;
+    border:1px solid var(--line);
+    font-size:14px;
+    letter-spacing:.08em;
+    color:var(--dim);
+    text-align:center;
+  }
 </style>
 </head>
 <body>
@@ -142,6 +191,12 @@
   </form>
 
   <div class="done" id="done" hidden>登録を受け付けました</div>
+
+  <section class="artists">
+    <h2>登録済みアーティスト一覧</h2>
+    <ul id="list" hidden></ul>
+    <p id="empty" hidden>登録なし</p>
+  </section>
 
 </div>
 
@@ -191,6 +246,41 @@
         error.hidden = false;
       });
   });
+
+  var list = document.getElementById('list');
+  var empty = document.getElementById('empty');
+
+  fetch('./artists.json?t=' + Date.now())
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var artists = (data && data.length) ? data : [];
+      if (!artists.length) {
+        empty.hidden = false;
+        return;
+      }
+      artists.forEach(function (a) {
+        var li = document.createElement('li');
+        var name = document.createElement(a.url ? 'a' : 'span');
+        name.textContent = a.name || '';
+        if (a.url) {
+          name.href = a.url;
+          name.target = '_blank';
+          name.rel = 'noopener';
+        }
+        li.appendChild(name);
+        if (a.style) {
+          var style = document.createElement('span');
+          style.className = 'style';
+          style.textContent = a.style;
+          li.appendChild(style);
+        }
+        list.appendChild(li);
+      });
+      list.hidden = false;
+    })
+    .catch(function () {
+      empty.hidden = false;
+    });
 })();
 </script>
 </body>
